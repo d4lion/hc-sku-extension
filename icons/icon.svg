@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="24" fill="#1a1a2e"/>
+  <!-- HC brand orange circle bg -->
+  <circle cx="64" cy="64" r="44" fill="#e86634" opacity="0.15"/>
+  <!-- Wrench icon (centered, orange) -->
+  <g transform="translate(28, 28) scale(3)" fill="#e86634">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="#e86634" stroke-width="0.5" fill="#e86634"/>
+  </g>
+  <!-- H + C letters alternative: simpler house+magnifier -->
+  <text x="64" y="80" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="38" font-weight="900" fill="#e86634" letter-spacing="-2">HC</text>
+  <circle cx="64" cy="45" r="16" fill="none" stroke="#e86634" stroke-width="4"/>
+  <line x1="74.5" y1="57" x2="86" y2="68" stroke="#e86634" stroke-width="5" stroke-linecap="round"/>
+</svg>

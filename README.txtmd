@@ -1,0 +1,59 @@
+# HC SKU Lookup – Browser Extension
+
+Extensión para Chrome/Edge que permite consultar imagen, precio y servicios de instalación de productos Homecenter Colombia ingresando un SKU.
+
+## 🚀 Instalación (modo desarrollador)
+
+1. Abre Chrome y ve a `chrome://extensions`
+2. Activa **Modo desarrollador** (esquina superior derecha)
+3. Haz clic en **Cargar descomprimida**
+4. Selecciona la carpeta `hc-sku-extension`
+5. El ícono aparecerá en la barra de herramientas
+
+## 📦 Generar íconos PNG (requerido una sola vez)
+
+Ejecuta el script de PowerShell incluido para convertir `icons/icon.svg` a los tres tamaños PNG requeridos:
+
+```powershell
+.\scripts\generate-icons.ps1
+```
+
+> Requiere tener instalado **Inkscape** o **ImageMagick** (ver instrucciones en el script).
+> Como alternativa rápida, puedes convertir manualmente `icons/icon.svg` a 16×16, 48×48 y 128×128 PNG con cualquier editor de imágenes (GIMP, Paint.NET, etc.) y guardarlos como `icon16.png`, `icon48.png`, `icon128.png` en la carpeta `icons/`.
+
+## 🔍 Uso
+
+1. Clic en el ícono **HC SKU Lookup** en la barra de herramientas
+2. Ingresa el SKU del producto (ej: `202823`)
+3. Presiona **Buscar** o `Enter`
+4. Verás: imagen del producto, precio normal, disponibilidad y servicios de instalación
+
+## 🗂 Estructura
+
+```
+hc-sku-extension/
+├── manifest.json       # Configuración Manifest V3
+├── popup.html          # UI del popup
+├── popup.css           # Estilos dark glassmorphism
+├── popup.js            # Lógica de búsqueda y renderizado
+├── icons/
+│   ├── icon.svg        # Fuente SVG
+│   ├── icon16.png      # Ícono 16×16
+│   ├── icon48.png      # Ícono 48×48
+│   └── icon128.png     # Ícono 128×128
+└── scripts/
+    └── generate-icons.ps1
+```
+
+## 🌐 API
+
+Endpoint consultado:
+```
+https://www.homecenter.com.co/s/products/v1/soco
+  ?productId={SKU}&variantId={SKU}&zoneId=166&priceGroup=1
+```
+
+Datos extraídos:
+- **Imagen**: `result.variants[0].images`
+- **Precio normal**: `result.variants[0].price` (tipo `NORMAL`)
+- **Servicios de instalación**: `result.serviceDetails`

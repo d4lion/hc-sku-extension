@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ── Header ───────────────────────────────────── -->
+    <header class="header">
+      <div class="header-logo">
+        <img src="icons/icon48.png" alt="SIC" class="logo-img" />
+        <div>
+          <span class="logo-title">Quick Producto Info (QPI)</span>
+          <span class="logo-sub">Homecenter Colombia</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Tab panels ────────────────────────────────── -->
+    <div class="tab-panels">
+
+      <!-- ════ PANEL: BUSCAR ════ -->
+      <div id="tabSearch" class="tab-panel active">
+
+        <section class="search-section">
+          <div class="input-group">
+            <input id="skuInput" type="text" placeholder="Ingresa el SKU del producto…" autocomplete="off"
+              spellcheck="false" />
+            <button id="searchBtn" class="btn-primary" title="Buscar">
+              <span class="btn-icon-idle">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+              </span>
+              <span class="btn-icon-loading" hidden>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" stroke-dasharray="25"
+                    stroke-dashoffset="0" class="spin-circle" />
+                </svg>
+              </span>
+            </button>
+          </div>
+          <div id="autoDetectBanner" class="auto-detect-banner" hidden>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            <span id="autoDetectText">SKU detectado de la página</span>
+          </div>
+          <p id="errorMsg" class="error-msg" hidden></p>
+        </section>
+
+        <!-- Product Card -->
+        <section id="productCard" class="product-card" hidden>
+          <div class="product-image-wrap">
+            <img id="productImage" src="" alt="Producto" class="product-image" />
+            <div class="image-overlay"></div>
+          </div>
+          <div class="product-info">
+            <h2 id="productName" class="product-name"></h2>
+            <p id="productBrand" class="product-brand"></p>
+            <div class="price-block">
+              <div id="priceNormal" class="price-normal"></div>
+              <div id="priceM2" class="price-m2"></div>
+            </div>
+            <div id="availabilityBadges" class="availability-badges"></div>
+            <div id="servicesSection" class="services-section">
+              <h3 class="services-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                </svg>
+                Servicios de Instalación
+              </h3>
+              <div id="servicesList" class="services-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Empty state -->
+        <div id="emptyState" class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <p>Ingresa un SKU para ver<br />la información del producto</p>
+        </div>
+
+      </div><!-- /tabSearch -->
+
+      <!-- ════ PANEL: INSTALACIONES ════ -->
+      <div id="tabInstall" class="tab-panel" hidden>
+
+        <div class="panel-header">
+          <h3 class="panel-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+            Servicios de Instalación
+          </h3>
+          <button id="addServiceManualBtn" class="btn-icon-action" title="Agregar servicio por SKU">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Search filter -->
+        <div class="dir-search-row">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input id="installSearchInput" type="text" placeholder="Buscar servicio o SKU…" autocomplete="off" />
+        </div>
+
+        <!-- Manual add form -->
+        <div id="installAddForm" class="add-form" hidden>
+          <div class="add-form-row">
+            <input id="installSkuInput" type="text" placeholder="SKU del servicio (ej: 316420)" autocomplete="off" />
+            <button id="installAddConfirmBtn" class="btn-primary btn-sm" title="Agregar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </button>
+            <button id="installAddCancelBtn" class="btn-ghost btn-sm" title="Cancelar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+          </div>
+          <p id="installFormError" class="form-error" hidden></p>
+        </div>
+
+        <div id="installRefreshBanner" class="refresh-banner" hidden>
+          <span class="spin-sm"></span> Actualizando precios…
+        </div>
+
+        <div id="installList" class="directory-list"></div>
+        <div id="installEmpty" class="dir-empty" hidden>
+          <p>Sin servicios guardados.<br />Agrega uno con ➕ o desde una búsqueda.</p>
+        </div>
+
+      </div><!-- /tabInstall -->
+
+      <!-- ════ PANEL: DIRECTORIO ════ -->
+      <div id="tabPhone" class="tab-panel" hidden>
+
+        <div class="panel-header">
+          <h3 class="panel-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.42 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.19 6.19l1.07-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Directorio
+          </h3>
+          <button id="addContactBtn" class="btn-icon-action" title="Agregar contacto">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Add contact form -->
+        <div id="contactAddForm" class="add-form" hidden>
+          <input id="contactName" type="text" placeholder="Nombre *" autocomplete="off" />
+          <input id="contactPhone" type="tel" placeholder="Teléfono *" autocomplete="off" />
+          <input id="contactNotes" type="text" placeholder="Notas (opcional)" autocomplete="off" />
+          <div class="add-form-actions">
+            <button id="contactSaveBtn" class="btn-small-primary">Guardar</button>
+            <button id="contactCancelBtn" class="btn-small-ghost">Cancelar</button>
+          </div>
+          <p id="contactFormError" class="form-error" hidden></p>
+        </div>
+
+        <div id="contactList" class="directory-list"></div>
+        <div id="contactEmpty" class="dir-empty" hidden>
+          <p>Sin contactos guardados.<br />Agrega uno con ➕.</p>
+        </div>
+
+      </div><!-- /tabPhone -->
+
+    </div><!-- /tab-panels -->
+
+    <!-- ── Bottom Tab Bar ─────────────────────────────── -->
+    <nav class="tab-bar">
+      <button class="tab-btn active" data-tab="tabSearch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <span>Buscar</span>
+      </button>
+      <button class="tab-btn" data-tab="tabInstall">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+        <span>Instalaciones</span>
+      </button>
+      <button class="tab-btn" data-tab="tabPhone">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.42 2 2 0 0 1 3.62 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.19 6.19l1.07-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>Directorio</span>
+      </button>
+    </nav>
+
+    <footer class="footer">
+      made with <span class="footer-heart">&#10084;</span> by Danniel
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>
